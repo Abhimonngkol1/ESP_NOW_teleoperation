@@ -85,5 +85,5 @@ ax.grid(axis="y", linestyle="--", alpha=0.5)
 ax.legend(loc="best", frameon=True)
 fig.tight_layout()
 
-fig.savefig("bursts_ge2_per_1000_control_loop.png", dpi=300)
+fig.savefig(BASE / "bursts_ge2_per_1000_control_loop.png", dpi=300)
 plt.show()

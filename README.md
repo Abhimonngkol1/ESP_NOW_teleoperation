@@ -16,10 +16,11 @@ Linux computer for monitoring, control, and experiment analysis.
 | `computer_monitor/c_implementation/` | Linux C receiver and control experiments |
 | `computer_monitor/scripts/` | Host setup, quick-start, and test scripts |
 | `Raw_data/` | Collected raw communication data |
-| `graphical_representation/` | Plotting scripts and derived figures |
+| `graphical_representation/` | Plotting scripts, source datasets, and categorized figures |
 | `computer_monitor/data/` | Host-side experiment output |
 | `computer_monitor/archive/` | Older host-side notes and logs |
-| `*_GUIDE.md`, `*_ANALYSIS.md`, etc. | Project and experiment documentation |
+| `docs/` | Guides, architecture notes, research, troubleshooting, and project history |
+| `scripts/legacy/` | Older host scripts retained for reference |
 
 Build products, Python caches, local IDE state, and machine-specific shortcut
 files are excluded by `.gitignore`. Research data and source files are retained.
@@ -60,13 +61,17 @@ The C implementation and its build instructions are in
 
 ## Documentation
 
-- [Hardware setup](HARDWARE_SETUP_GUIDE.md)
-- [How the system works](HOW_IT_WORKS.md)
-- [System architecture](SYSTEM_ARCHITECTURE_DIAGRAM.md)
-- [Benchmark instructions](BENCHMARK_INSTRUCTIONS.md)
-- [Metrics reference](METRICS_EXPLAINED.md)
-- [Research paper framework](RESEARCH_PAPER_FRAMEWORK.md)
+- [Documentation index](docs/README.md)
+- [Hardware setup](docs/guides/HARDWARE_SETUP_GUIDE.md)
+- [System architecture](docs/architecture/SYSTEM_ARCHITECTURE_DIAGRAM.md)
+- [Benchmark instructions](docs/guides/BENCHMARK_INSTRUCTIONS.md)
+- [Metrics reference](docs/guides/METRICS_EXPLAINED.md)
+- [Research paper framework](docs/research/RESEARCH_PAPER_FRAMEWORK.md)
 - [Firmware simulator notes](esp_firmware/SIMULATOR_README.md)
 
-The repository includes additional implementation, debugging, and experiment
-notes alongside the relevant code.
+## Analysis outputs
+
+The bilateral/unilateral comparison scripts and their generated results are
+grouped under `graphical_representation/`. See its
+[README](graphical_representation/README.md) for the analysis entry points and
+output locations. Raw benchmark logs are under `Raw_data/`.

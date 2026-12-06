@@ -872,7 +872,7 @@ USE_KALMAN_FILTER = True  # Set to False to compare with/without filtering (orig
 # Control parameters for Steadywin GM8018 bilateral teleoperation
 # Based on Benjamin Katz's bilateral impedance control law (MIT thesis, 2018)
 # Tuned for velocity saturation prevention and coupling stiffness
-# See CONTROL_TUNING_ANALYSIS.md for detailed analysis
+# See docs/guides/PERFORMANCE_OPTIMIZATION.md for tuning guidance
 #
 # Original project (Skyler's): Fixed gains, no adaptive control
 # - Kp, Kd manually tuned for stability at different control rates (200-1333Hz)
