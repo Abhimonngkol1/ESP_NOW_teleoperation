@@ -1,0 +1,48 @@
+======================================================================
+Full C Bilateral Teleoperation Control
+======================================================================
+Interface: wlp1s0
+Control Rate: 250 Hz
+Features: Kalman Filter, Disturbance Observer, Linear Impedance Control
+======================================================================
+
+Motor Configuration (STRICT MAC WHITELIST):
+  Motor 1 MAC: A8:42:E3:CA:2D:E4 ✅
+  Motor 2 MAC: AC:67:B2:2A:7A:40 ✅
+  PC WiFi MAC: 1C:BF:CE:58:2E:B1 🚫 (ignored - our own packets)
+  Filtering: STRICT - Only whitelisted MACs processed
+  ⚠️  Packets from other sources will be DROPPED
+
+💡 To find ESP32 MAC addresses, run:
+   sudo python3 diagnose_espnow_packets.py wlp1s0
+   Then update MOTOR1_MAC and MOTOR2_MAC in the code.
+======================================================================
+
+✅ Logging to: data/bilateral_log_20251211_165723.csv
+
+✅ Socket RX buffer: 425984 bytes (requested 4194304)
+⚠️  Kernel limited buffer size. To increase:
+   sudo sysctl -w net.core.rmem_max=8388608
+✅ RX socket created with BPF filter
+✅ TX socket created (no filter)
+
+✅ All threads started
+
+✅ System ready. Press Ctrl+C to stop.
+
+[Thread] Set real-time priority 50
+[Thread] Pinned to CPU 1
+[Thread] Set real-time priority 90
+[Control Thread] Started at 250 Hz
+[Thread] Pinned to CPU 0
+[Thread] Set real-time priority 99
+[RX Thread] Started
+[RX Warning] Motor ID mismatch! MAC implies Motor 2, but packet says 1. Using MAC-based ID.
+[PKT LOSS DEBUG] Motor 2: First packet, seq_num=41728 (initialized)
+[PKT LOSS DEBUG] Motor 1: First packet, seq_num=6144 (initialized)
+[PKT LOSS DEBUG] Motor 1: expected=6400, got=7424, diff=4 packets, total_lost=4
+
+
+[Signal] Caught signal 15, shutting down gracefully...
+
+[Signal] Forcing immediate exit (signal received twice)

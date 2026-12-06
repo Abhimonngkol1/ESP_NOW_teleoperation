@@ -1,0 +1,68 @@
+================================================================================
+ESP32-to-ESP32 Communication Benchmark Summary Report
+================================================================================
+
+Test Configuration:
+  - Test Frequencies: [np.int64(250), np.int64(500), np.int64(750), np.int64(1000), np.int64(1250), np.int64(1500)] Hz
+  - Test Duration: 30 seconds per frequency
+  - Total Tests: 6
+  - Motor IDs: [np.int64(1)]
+
+Key Findings:
+--------------------------------------------------------------------------------
+
+250 Hz Test:
+  Packets Sent: 7292
+  Packets Received: 6436
+  Packets Lost: 856
+  Loss Rate: 11.74%
+  Arrival Interval Mean: 4564.5 μs
+  Jitter (Std Dev): 2290.8 μs
+  P95 Interval: 8381.0 μs
+
+500 Hz Test:
+  Packets Sent: 14147
+  Packets Received: 11568
+  Packets Lost: 2579
+  Loss Rate: 18.23%
+  Arrival Interval Mean: 2280.5 μs
+  Jitter (Std Dev): 1295.7 μs
+  P95 Interval: 4664.9 μs
+
+750 Hz Test:
+  Packets Sent: 20643
+  Packets Received: 15479
+  Packets Lost: 5164
+  Loss Rate: 25.02%
+  Arrival Interval Mean: 1930.9 μs
+  Jitter (Std Dev): 1487.5 μs
+  P95 Interval: 4952.3 μs
+
+1000 Hz Test:
+  Packets Sent: 26773
+  Packets Received: 20059
+  Packets Lost: 6714
+  Loss Rate: 25.08%
+  Arrival Interval Mean: 1437.4 μs
+  Jitter (Std Dev): 1212.2 μs
+  P95 Interval: 3915.7 μs
+
+1250 Hz Test:
+  Packets Sent: 32192
+  Packets Received: 24835
+  Packets Lost: 7357
+  Loss Rate: 22.85%
+  Arrival Interval Mean: 1131.5 μs
+  Jitter (Std Dev): 1260.6 μs
+  P95 Interval: 3140.3 μs
+
+1500 Hz Test:
+  Packets Sent: 37410
+  Packets Received: 29350
+  Packets Lost: 8060
+  Loss Rate: 21.55%
+  Arrival Interval Mean: 1258.3 μs
+  Jitter (Std Dev): 3435.1 μs
+  P95 Interval: 3377.5 μs
+
+================================================================================

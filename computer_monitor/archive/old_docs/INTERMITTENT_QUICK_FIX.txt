@@ -1,0 +1,155 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║             INTERMITTENT PACKET CAPTURE - QUICK FIX GUIDE            ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+PROBLEM: WiFi monitor mode sometimes sees packets, sometimes doesn't
+
+═════════════════════════════════════════════════════════════════════
+ STEP 1: TEST YOUR HARDWARE (5 min)
+═════════════════════════════════════════════════════════════════════
+
+cd /mnt/hgfs/bilateral_teleop/computer_monitor
+sudo bash test_dongle_hardware.sh wlp1s0 1
+
+RESULTS:
+  5/5 pass  → ✅ Hardware is GOOD, proceed to Step 2
+  3-4/5 pass → ⚠️  Hardware is UNRELIABLE, proceed to Step 2 (but consider replacing)
+  0-2/5 pass → ❌ Hardware is BROKEN, skip to "Replace Dongle"
+
+═════════════════════════════════════════════════════════════════════
+ STEP 2: USE WIRESHARK TO ISOLATE THE ISSUE (2 min)
+═════════════════════════════════════════════════════════════════════
+
+sudo wireshark -i wlp1s0 -k
+
+Wait 30 seconds and observe:
+
+┌─────────────────────────────────────────────────────────────────┐
+│ Can you see ANY WiFi packets in Wireshark?                     │
+├─────────────────────────────────────────────────────────────────┤
+│ ✅ YES, many packets (100+/sec)                                 │
+│    → Hardware works! Issue is in Python/Scapy                   │
+│    → Go to "Software Fix"                                       │
+│                                                                 │
+│ ❌ NO packets at all                                            │
+│    → Hardware/driver broken                                     │
+│    → Go to "Replace Dongle"                                     │
+│                                                                 │
+│ ⚠️  YES, but drops to 0 periodically                            │
+│    → Hardware intermittent                                      │
+│    → Go to "Hardware Troubleshooting"                           │
+└─────────────────────────────────────────────────────────────────┘
+
+In Wireshark, apply filter:    wlan.fc.type == 0 && wlan.fc.subtype == 13
+
+┌─────────────────────────────────────────────────────────────────┐
+│ Do you see ESP-NOW packets (management action frames)?          │
+├─────────────────────────────────────────────────────────────────┤
+│ ✅ YES, many packets (~500-1000/sec)                            │
+│    → ESP32s are transmitting correctly                          │
+│    → If Python still doesn't work: "Software Fix"              │
+│                                                                 │
+│ ❌ NO ESP-NOW packets                                            │
+│    → ESP32s not transmitting OR wrong channel                   │
+│    → Check ESP32 serial output                                  │
+│    → Run: sudo python3 test_channel_scan.py wlp1s0             │
+└─────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════
+ SOFTWARE FIX (Wireshark works, Python doesn't)
+═════════════════════════════════════════════════════════════════════
+
+1. Verify Python script sees packets:
+   sudo python3 diagnose_espnow_packets.py wlp1s0
+
+2. If still no packets:
+   • Check ESPythoNOW filter (might be too restrictive)
+   • Reduce ESP32 transmission rate (500Hz → 50Hz)
+   • Check Scapy version: python3 -c "import scapy; print(scapy.__version__)"
+   • Try relaxing accept_all and accept_broadcast settings
+
+3. If intermittent in Python but stable in Wireshark:
+   • Python/Scapy is too slow for 500Hz
+   • Reduce ESP32 rate OR switch to C++ implementation
+
+═════════════════════════════════════════════════════════════════════
+ HARDWARE TROUBLESHOOTING (Before buying new dongle)
+═════════════════════════════════════════════════════════════════════
+
+Try these quick fixes first:
+
+✓ USB PORT:
+  → Plug into USB 2.0 port (not USB 3.0)
+  → Try different USB port
+  → Use powered USB hub
+
+✓ USB POWER:
+  → Unplug other USB devices
+  → Use shorter USB cable
+  → Check dmesg for USB errors: dmesg | grep -i usb | tail -20
+
+✓ VM SETTINGS (if running in VMware/VirtualBox):
+  → Allocate more RAM (4GB+)
+  → Allocate more CPU cores (2+)
+  → Enable USB 2.0/3.0 controller (not 1.1)
+  → Try USB controller passthrough (not just device passthrough)
+
+✓ DRIVER UPDATE:
+  → sudo apt update && sudo apt upgrade
+  → sudo reboot
+  → Check for driver errors: dmesg | grep -i "wlan\|wifi" | tail -20
+
+═════════════════════════════════════════════════════════════════════
+ REPLACE DONGLE (If hardware unfixable)
+═════════════════════════════════════════════════════════════════════
+
+BUY ONE OF THESE:
+
+⭐ BEST ($30-40):
+   Alfa AWUS036NHA
+   • Chipset: Atheros AR9271
+   • Driver: ath9k_htc (built-in Linux)
+   • Reliability: 99.9%
+
+💰 CHEAP BUT GOOD ($15-25):
+   TP-Link TL-WN722N v1
+   • Chipset: Atheros AR9271
+   • Driver: ath9k_htc (built-in Linux)
+   • ⚠️ MUST BE v1! (v2/v3 don't work)
+
+✅ ALTERNATIVE ($20-30):
+   Panda PAU09
+   • Chipset: Ralink RT5572
+   • Driver: Built-in Linux
+   • Reliability: 95%
+
+❌ AVOID:
+   • Realtek RTL8188EU/RTL8188FU (terrible monitor mode)
+   • Generic/no-name dongles (unreliable)
+
+═════════════════════════════════════════════════════════════════════
+ COMMAND QUICK REFERENCE
+═════════════════════════════════════════════════════════════════════
+
+# Full diagnostic workflow:
+cd /mnt/hgfs/bilateral_teleop/computer_monitor
+
+sudo bash test_dongle_hardware.sh wlp1s0 1      # Test hardware reliability
+sudo wireshark -i wlp1s0 -k                     # Visual packet inspection
+sudo python3 test_with_tshark.py wlp1s0 10     # CLI packet counter
+sudo python3 diagnose_espnow_packets.py wlp1s0 # Test Python/ESPythoNOW
+
+# If everything works:
+sudo bash prep.sh wlp1s0 1
+echo "n" | sudo python3 monitor_with_metrics.py
+
+═════════════════════════════════════════════════════════════════════
+ DOCUMENTATION FILES
+═════════════════════════════════════════════════════════════════════
+
+• INTERMITTENT_ISSUES_GUIDE.md  - Full troubleshooting workflow
+• WIRESHARK_DEBUGGING.md        - Detailed Wireshark usage guide
+• WIFI_MONITOR_TROUBLESHOOTING.md - General WiFi monitor mode issues
+• command_file.md               - Complete command sequence
+
+═════════════════════════════════════════════════════════════════════

@@ -1,0 +1,45 @@
+{
+  "latency": {
+    "mean_us": 300.1435110392823,
+    "std_us": 48.76886757652691,
+    "min_us": 159.18404766455458,
+    "max_us": 437.93877150722506,
+    "median_us": 301.66988017953287,
+    "p95_us": 382.8319787004989,
+    "p99_us": 409.9998750506175
+  },
+  "packet_reception": {
+    "motor1": {
+      "total_packets": 1000,
+      "mean_interval_us": 10000.0,
+      "std_interval_us": 0.0,
+      "expected_interval_us": 50000.0,
+      "jitter_us": 0.0,
+      "actual_rate_hz": 100.0
+    },
+    "motor2": {
+      "total_packets": 1000,
+      "mean_interval_us": 10000.0,
+      "std_interval_us": 0.0,
+      "expected_interval_us": 50000.0,
+      "jitter_us": 0.0,
+      "actual_rate_hz": 100.0
+    }
+  },
+  "position_tracking": {
+    "mean_error_rad": 0.06158217071898015,
+    "std_error_rad": 0.03127183636978839,
+    "max_error_rad": 0.09999996829318347,
+    "rms_error_rad": 0.06906729689513291
+  },
+  "velocity_tracking": {
+    "mean_error_rad_s": 0.03272410347181255,
+    "std_error_rad_s": 0.036059343885782635,
+    "max_error_rad_s": 0.05
+  },
+  "saturation": {
+    "total_events": 0,
+    "motor1_events": 0,
+    "motor2_events": 0
+  }
+}

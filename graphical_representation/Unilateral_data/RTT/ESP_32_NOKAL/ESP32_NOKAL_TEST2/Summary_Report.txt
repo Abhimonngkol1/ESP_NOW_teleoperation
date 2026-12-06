@@ -1,0 +1,64 @@
+================================================================================
+ESP32-to-ESP32 Communication Benchmark Summary Report
+================================================================================
+
+Test Configuration:
+  - Test Frequencies: [np.int64(100), np.int64(200), np.int64(300), np.int64(400), np.int64(500)] Hz
+  - Test Duration: 30 seconds per frequency
+  - Total Tests: 5
+  - Motor IDs: [np.int64(2)]
+
+Key Findings:
+--------------------------------------------------------------------------------
+
+100 Hz Test:
+  Packets Sent: 2999
+  Packets Received: 2641
+  Packets Lost: 262
+  Loss Rate: 8.74%
+  RTT Mean: 5252.0 μs
+  RTT Median: 4363.5 μs
+  Jitter (Std Dev): 2978.2 μs
+  P95 RTT: 14092.6 μs
+
+200 Hz Test:
+  Packets Sent: 5892
+  Packets Received: 5228
+  Packets Lost: 496
+  Loss Rate: 8.42%
+  RTT Mean: 4141.3 μs
+  RTT Median: 3867.0 μs
+  Jitter (Std Dev): 1834.3 μs
+  P95 RTT: 8298.9 μs
+
+300 Hz Test:
+  Packets Sent: 8717
+  Packets Received: 7667
+  Packets Lost: 851
+  Loss Rate: 9.76%
+  RTT Mean: 3364.4 μs
+  RTT Median: 2465.0 μs
+  Jitter (Std Dev): 2066.6 μs
+  P95 RTT: 7721.1 μs
+
+400 Hz Test:
+  Packets Sent: 11573
+  Packets Received: 10276
+  Packets Lost: 973
+  Loss Rate: 8.41%
+  RTT Mean: 3435.0 μs
+  RTT Median: 2525.0 μs
+  Jitter (Std Dev): 2101.7 μs
+  P95 RTT: 7537.4 μs
+
+500 Hz Test:
+  Packets Sent: 14385
+  Packets Received: 12708
+  Packets Lost: 1372
+  Loss Rate: 9.54%
+  RTT Mean: 3172.5 μs
+  RTT Median: 2881.5 μs
+  Jitter (Std Dev): 1743.8 μs
+  P95 RTT: 6795.3 μs
+
+================================================================================

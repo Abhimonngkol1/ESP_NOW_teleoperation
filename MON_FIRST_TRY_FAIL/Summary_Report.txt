@@ -1,0 +1,187 @@
+================================================================================
+Bilateral Teleoperation Control Loop Benchmark Summary
+================================================================================
+
+Test Configuration:
+  - Test Frequencies: [' 3pk=1', ' 3pk=154', ' 3pk=172', ' 3pk=46', ' 3pk=7', ' Avg=10003.7 us', ' Avg=2004.2 us', ' Avg=2505.3 us', ' Avg=3339.0 us', ' Avg=5000.2 us', ' Avg=6404.4 us', ' Avg=6674.7 us', ' Avg=8888.3 us', ' Avg=9554.4 us', ' Avg=9645.5 us', ' Received=11975', ' Received=14970', ' Received=2999', ' Received=6001', ' Received=8985', ' Vel=0.0000 rad/s', ' Vel=nan rad/s', ' using PC echoed timestamp)', '100', '200', '300', '400', '500'] Hz
+  - Test Duration: 30 seconds per frequency
+  - Total Tests: 35
+  - Motor IDs: ['(RTT = ESP32â†’PCâ†’ESP32', '1', 'Arrival Interval: Min=1045 us', 'Arrival Interval: Min=1062 us', 'Arrival Interval: Min=1100 us', 'Arrival Interval: Min=1172 us', 'Arrival Interval: Min=39 us', 'Burst Loss: 2pk=200', 'Burst Loss: 2pk=400', 'Burst Loss: 2pk=45', 'Burst Loss: 2pk=525', 'Burst Loss: 2pk=9', 'Packets: Sent=11654', 'Packets: Sent=14460', 'Packets: Sent=2971', 'Packets: Sent=5913', 'Packets: Sent=8805', 'RTT (Round-Trip Time): Min=2416 us', 'RTT (Round-Trip Time): Min=2584 us', 'RTT (Round-Trip Time): Min=2687 us', 'RTT (Round-Trip Time): Min=2709 us', 'RTT (Round-Trip Time): Min=2896 us', 'Tracking Error: Pos=0.0000 rad', 'Tracking Error: Pos=nan rad']
+
+Control Loop Flow:
+  Motor A: Sensor → EKF → Control → Send
+  Motor B: Receive → PD Control → Torque → EKF → Send Back
+  Motor A: Receive → PD Control → Timestamp (loop complete)
+
+Key Findings:
+--------------------------------------------------------------------------------
+
+ 3pk=1 Hz Test:
+  Packets Sent:  5+pk=1
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ 3pk=154 Hz Test:
+  Packets Sent:  5+pk=38
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ 3pk=172 Hz Test:
+  Packets Sent:  5+pk=34
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ 3pk=46 Hz Test:
+  Packets Sent:  5+pk=92
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ 3pk=7 Hz Test:
+  Packets Sent:  5+pk=1
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=10003.7 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=2004.2 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=2505.3 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=3339.0 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=5000.2 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=6404.4 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=6674.7 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=8888.3 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=9554.4 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Avg=9645.5 us Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Received=11975 Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Received=14970 Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Received=2999 Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Received=6001 Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Received=8985 Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Vel=0.0000 rad/s Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ Vel=nan rad/s Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+ using PC echoed timestamp) Hz Test:
+  Packets Sent: 0
+  Packets Received: 0.0
+  Packets Lost: 0.0
+  Loss Rate: nan%
+
+100 Hz Test:
+  Packets Sent: 2971
+  Packets Received: 2999.0
+  Packets Lost: 240.0
+  Loss Rate: 8.08%
+
+200 Hz Test:
+  Packets Sent: 5913
+  Packets Received: 6001.0
+  Packets Lost: 813.0
+  Loss Rate: 13.75%
+
+300 Hz Test:
+  Packets Sent: 8805
+  Packets Received: 8985.0
+  Packets Lost: 2459.0
+  Loss Rate: 27.93%
+
+400 Hz Test:
+  Packets Sent: 11654
+  Packets Received: 11975.0
+  Packets Lost: 2814.0
+  Loss Rate: 24.15%
+
+500 Hz Test:
+  Packets Sent: 14460
+  Packets Received: 14970.0
+  Packets Lost: 5028.0
+  Loss Rate: 34.77%
+
+================================================================================

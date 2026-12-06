@@ -1,0 +1,4 @@
+System,Avg Loss 100-300 Hz (%),Avg Mean Latency 100-300 Hz (μs),Avg Jitter 100-300 Hz (μs),Avg P95 100-300 Hz (μs)
+ESP32 no Kalman (RTT),2.07,5642.9,2868.2,12004.3
+ESP32 + EKF (control loop),17.73,3360.2,691.0,4610.0
+Monitored teleop (control loop),4.49,4406.6,3908.8,11974.5

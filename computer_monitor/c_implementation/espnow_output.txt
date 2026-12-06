@@ -1,0 +1,181 @@
+========================================
+ESP-NOW Receiver (C implementation)
+========================================
+Interface: wlp1s0
+MotorState size: 24 bytes
+Mode: BROADCAST (accepts packets from ALL ESP32s)
+
+⚠️  WARNING: This will capture packets from ALL ESP32
+   devices in range! Use MAC filtering if needed.
+
+✓ Raw socket created
+✓ BPF filter attached
+
+Waiting for ESP-NOW packets... (Ctrl+C to stop)
+
+
+========== DIAGNOSTIC PACKET #1 ==========
+=== RAW ESP-NOW PAYLOAD (24 bytes) ===
+01 02 00 A1 DF 00 00 00 
+00 DD 8A 95 64 FD EE C0 
+40 0C B7 78 B9 66 FA C6 
+
+
+╔══════════════════════════════════════════════════════════════╗
+║ Packet #1     from AC:67:B2:2A:7A:40             ║
+╠══════════════════════════════════════════════════════════════╣
+║ Motor ID:     1                                            ║
+║ Sequence:     41216                                        ║
+║ Timestamp:    2508905728 us (2508.906 s)                   ║
+║ Position:      -7.4684 rad (-427.91°)                    ║
+║ Velocity:     +29701212019672443405742943189860352.0000 rad/s                             ║
+║ Torque:       -32051.3613 N⋅m                               ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+========== DIAGNOSTIC PACKET #2 ==========
+=== RAW ESP-NOW PAYLOAD (24 bytes) ===
+01 01 00 1D DE 00 00 00 
+00 FC 24 97 64 38 9F 1F 
+3F 56 DA 18 3A D9 90 F4 
+
+
+╔══════════════════════════════════════════════════════════════╗
+║ Packet #2     from A8:42:E3:CA:2D:E4             ║
+╠══════════════════════════════════════════════════════════════╣
+║ Motor ID:     1                                            ║
+║ Sequence:     7424                                         ║
+║ Timestamp:    2535783424 us (2535.783 s)                   ║
+║ Position:      +0.0000 rad (  +0.00°)                    ║
+║ Velocity:      +0.0000 rad/s                             ║
+║ Torque:       -91808670135062673135005914365952.0000 N⋅m                               ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+========== DIAGNOSTIC PACKET #3 ==========
+=== RAW ESP-NOW PAYLOAD (24 bytes) ===
+01 01 00 1E DE 00 00 00 
+00 CC 2C 97 64 4C 9F 1F 
+3F 56 DA 18 3A D9 90 F4 
+
+
+╔══════════════════════════════════════════════════════════════╗
+║ Packet #3     from A8:42:E3:CA:2D:E4             ║
+╠══════════════════════════════════════════════════════════════╣
+║ Motor ID:     1                                            ║
+║ Sequence:     7680                                         ║
+║ Timestamp:    2536295424 us (2536.295 s)                   ║
+║ Position:      +0.0000 rad (  +0.00°)                    ║
+║ Velocity:      +0.0000 rad/s                             ║
+║ Torque:       -91808670135062673135005914365952.0000 N⋅m                               ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+========== DIAGNOSTIC PACKET #4 ==========
+=== RAW ESP-NOW PAYLOAD (24 bytes) ===
+01 01 00 1F DE 00 00 00 
+00 A0 34 97 64 60 9F 1F 
+3F 56 DA 18 3A D9 90 F4 
+
+
+╔══════════════════════════════════════════════════════════════╗
+║ Packet #4     from A8:42:E3:CA:2D:E4             ║
+╠══════════════════════════════════════════════════════════════╣
+║ Motor ID:     1                                            ║
+║ Sequence:     7936                                         ║
+║ Timestamp:    2536808448 us (2536.808 s)                   ║
+║ Position:      +0.0000 rad (  +0.00°)                    ║
+║ Velocity:      +0.0000 rad/s                             ║
+║ Torque:       -91808670135062673135005914365952.0000 N⋅m                               ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+========== DIAGNOSTIC PACKET #5 ==========
+=== RAW ESP-NOW PAYLOAD (24 bytes) ===
+01 02 00 A2 DF 00 00 00 
+00 AC 92 95 64 FC EE C0 
+40 0C B7 78 B9 66 FA C6 
+
+
+╔══════════════════════════════════════════════════════════════╗
+║ Packet #5     from AC:67:B2:2A:7A:40             ║
+╠══════════════════════════════════════════════════════════════╣
+║ Motor ID:     1                                            ║
+║ Sequence:     41472                                        ║
+║ Timestamp:    2509417472 us (2509.417 s)                   ║
+║ Position:      -7.4683 rad (-427.90°)                    ║
+║ Velocity:     +29701212019672443405742943189860352.0000 rad/s                             ║
+║ Torque:       -32051.3613 N⋅m                               ║
+╚══════════════════════════════════════════════════════════════╝
+
+Packet #6: MAC AC:67:***:40 | Motor   1, Seq 41728 | Pos   -7.468, Vel 29701212019672443405742943189860352.000
+Packet #7: MAC AC:67:***:40 | Motor   1, Seq 41984 | Pos   -7.468, Vel 29701212019672443405742943189860352.000
+Packet #8: MAC A8:42:***:E4 | Motor   1, Seq  8192 | Pos    0.000, Vel    0.000
+Packet #9: MAC AC:67:***:40 | Motor   1, Seq 42240 | Pos   -7.468, Vel 29701212019672443405742943189860352.000
+Packet #10: MAC A8:42:***:E4 | Motor   1, Seq  8448 | Pos    0.000, Vel    0.000
+Packet #11: MAC A8:42:***:E4 | Motor   1, Seq  8704 | Pos    0.000, Vel    0.000
+Packet #12: MAC AC:67:***:40 | Motor   1, Seq 42496 | Pos   -7.468, Vel 29701212019672443405742943189860352.000
+Packet #13: MAC AC:67:***:40 | Motor   1, Seq 42752 | Pos   -7.468, Vel 29701212019672443405742943189860352.000
+Packet #14: MAC A8:42:***:E4 | Motor   1, Seq  8960 | Pos    0.000, Vel    0.000
+Packet #15: MAC AC:67:***:40 | Motor   1, Seq 43008 | Pos   -7.468, Vel 29701212019672443405742943189860352.000
+Packet #16: MAC A8:42:***:E4 | Motor   1, Seq  9216 | Pos    0.000, Vel    0.000
+Packet #17: MAC A8:42:***:E4 | Motor   1, Seq  9472 | Pos    0.000, Vel    0.000
+Packet #18: MAC AC:67:***:40 | Motor   1, Seq 43520 | Pos   -7.467, Vel 29701212019672443405742943189860352.000
+Packet #19: MAC A8:42:***:E4 | Motor   1, Seq  9728 | Pos    0.000, Vel    0.000
+Packet #20: MAC A8:42:***:E4 | Motor   1, Seq  9984 | Pos    0.000, Vel    0.000
+Packet #21: MAC AC:67:***:40 | Motor   1, Seq 44032 | Pos   -7.467, Vel 29701212019672443405742943189860352.000
+Packet #22: MAC A8:42:***:E4 | Motor   1, Seq 10240 | Pos    0.000, Vel    0.000
+Packet #23: MAC AC:67:***:40 | Motor   1, Seq 44544 | Pos   -7.467, Vel 29701212019672443405742943189860352.000
+Packet #24: MAC A8:42:***:E4 | Motor   1, Seq 10752 | Pos    0.000, Vel    0.000
+Packet #25: MAC AC:67:***:40 | Motor   1, Seq 45056 | Pos   -7.467, Vel 29701212019672443405742943189860352.000
+Packet #26: MAC A8:42:***:E4 | Motor   1, Seq 11008 | Pos    0.000, Vel    0.000
+Packet #27: MAC A8:42:***:E4 | Motor   1, Seq 11264 | Pos    0.000, Vel    0.000
+Packet #28: MAC AC:67:***:40 | Motor   1, Seq 45312 | Pos   -7.466, Vel 29701212019672443405742943189860352.000
+Packet #29: MAC AC:67:***:40 | Motor   1, Seq 45568 | Pos   -7.466, Vel 29701212019672443405742943189860352.000
+Packet #30: MAC A8:42:***:E4 | Motor   1, Seq 11520 | Pos    0.000, Vel    0.000
+[1s] Received: 901 packets (898.8 pkt/s this second, 895.5 avg)
+[2s] Received: 1796 packets (893.5 pkt/s this second, 894.5 avg)
+[3s] Received: 2667 packets (870.2 pkt/s this second, 886.4 avg)
+[4s] Received: 3546 packets (878.7 pkt/s this second, 884.5 avg)
+
+
+Shutting down...
+
+╔════════════════════════════════════════════════════════════════╗
+║                    FINAL STATISTICS                            ║
+╠════════════════════════════════════════════════════════════════╣
+║ Duration:        5.0 seconds                                 ║
+║ Total received:  4377 packets (883.8 pkt/s)                    ║
+║ Parse errors:    0                                          ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════════════════════╗
+║              PACKET LOSS ANALYSIS (by MAC)                    ║
+╠════════════════════════════════════════════════════════════════╣
+║ MAC: AC:67:B2:2A:7A:40                             ║
+║   First seq:     41216 (first packet WE captured)            ║
+║   Last seq:      18688 (last packet WE captured)             ║
+║   Expected:      43009 packets (last - first + 1)           ║
+║   Received:      1994 packets (402.6 pkt/s)                  ║
+║   Lost:          41015 packets (95.4%)                      ║
+║                                                                ║
+║   Status:        ❌ POOR (> 50% loss)                      ║
+║                                                                ║
+║   📝 Note: Loss calculated from FIRST to LAST packet          ║
+║      we captured (not from ESP32 boot time!)                  ║
+║                                                                ║
+║ MAC: A8:42:E3:CA:2D:E4                             ║
+║   First seq:     7424 (first packet WE captured)            ║
+║   Last seq:      50432 (last packet WE captured)             ║
+║   Expected:      43009 packets (last - first + 1)           ║
+║   Received:      2383 packets (481.2 pkt/s)                  ║
+║   Lost:          40626 packets (94.5%)                      ║
+║                                                                ║
+║   Status:        ❌ POOR (> 50% loss)                      ║
+║                                                                ║
+║   📝 Note: Loss calculated from FIRST to LAST packet          ║
+║      we captured (not from ESP32 boot time!)                  ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+Done.

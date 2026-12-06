@@ -1,0 +1,74 @@
+================================================================================
+Bilateral Teleoperation Control Loop Benchmark Summary
+================================================================================
+
+Test Configuration:
+  - Test Frequencies: [np.int64(100), np.int64(200), np.int64(300), np.int64(400), np.int64(500)] Hz
+  - Test Duration: 30 seconds per frequency
+  - Total Tests: 5
+  - Motor IDs: [np.int64(1)]
+
+Control Loop Flow:
+  Motor A: Sensor → EKF → Control → Send
+  Motor B: Receive → PD Control → Torque → EKF → Send Back
+  Motor A: Receive → PD Control → Timestamp (loop complete)
+
+Key Findings:
+--------------------------------------------------------------------------------
+
+100 Hz Test:
+  Packets Sent: 2943
+  Packets Received: 2768
+  Packets Lost: 175
+  Loss Rate: 5.95%
+  Control Loop Latency Mean: 9761.9 μs
+  Control Loop Latency Median: 9714.0 μs
+  Jitter (Std Dev): 1254.1 μs
+  P95 Latency: 11121.0 μs
+  P99 Latency: 14966.6 μs
+
+200 Hz Test:
+  Packets Sent: 5779
+  Packets Received: 5369
+  Packets Lost: 410
+  Loss Rate: 7.09%
+  Control Loop Latency Mean: 2752.7 μs
+  Control Loop Latency Median: 2749.0 μs
+  Jitter (Std Dev): 872.0 μs
+  P95 Latency: 4195.1 μs
+  P99 Latency: 7155.5 μs
+
+300 Hz Test:
+  Packets Sent: 8515
+  Packets Received: 7901
+  Packets Lost: 614
+  Loss Rate: 7.21%
+  Control Loop Latency Mean: 2870.1 μs
+  Control Loop Latency Median: 2880.5 μs
+  Jitter (Std Dev): 859.6 μs
+  P95 Latency: 3990.4 μs
+  P99 Latency: 6422.0 μs
+
+400 Hz Test:
+  Packets Sent: 11155
+  Packets Received: 10436
+  Packets Lost: 719
+  Loss Rate: 6.45%
+  Control Loop Latency Mean: 2357.7 μs
+  Control Loop Latency Median: 2418.0 μs
+  Jitter (Std Dev): 647.5 μs
+  P95 Latency: 3718.2 μs
+  P99 Latency: 4695.5 μs
+
+500 Hz Test:
+  Packets Sent: 13696
+  Packets Received: 12017
+  Packets Lost: 1679
+  Loss Rate: 12.26%
+  Control Loop Latency Mean: 2178.7 μs
+  Control Loop Latency Median: 1795.0 μs
+  Jitter (Std Dev): 876.0 μs
+  P95 Latency: 3908.1 μs
+  P99 Latency: 5364.6 μs
+
+================================================================================

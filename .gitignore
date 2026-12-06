@@ -1,0 +1,54 @@
+# Python environments and caches
+.venv/
+venv/
+**/.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# PlatformIO and local IDE state
+**/.pio/
+.vscode/
+**/.vscode/
+.dist/
+
+# Generated build files
+**/build/
+*.o
+*.a
+*.so
+*.elf
+*.bin
+
+# Local machine and temporary files
+*.lnk
+*.log
+*.backup
+.fuse_hidden*
+.DS_Store
+Thumbs.db
+
+# Compiled C executables (keep their source files)
+computer_monitor/c_implementation/bilateral_teleop_full_c
+computer_monitor/c_implementation/bilateral_teleop_full_cv1
+computer_monitor/c_implementation/bilateral_teleop_gateway
+computer_monitor/c_implementation/bilateral_teleop_gateway_minimal
+computer_monitor/c_implementation/bilateral_teleop_simple
+computer_monitor/c_implementation/collision_test
+computer_monitor/c_implementation/espnow_receiver
+computer_monitor/c_implementation/linuxespnow_receive
+computer_monitor/c_implementation/linuxespnow_receive_enhanced
+computer_monitor/c_implementation/program
+computer_monitor/c_implementation/struct_comprehensive_receiver
+computer_monitor/c_implementation/struct_debug_receiver
+computer_monitor/c_implementation/test_collision
+computer_monitor/c_implementation/test_espnow_debug
+computer_monitor/c_implementation/test_espnow_tx
+computer_monitor/c_implementation/test_rx_only
+computer_monitor/c_implementation/test_rx_tx
+computer_monitor/c_implementation/test_struct_parse
+computer_monitor/c_implementation/test_struct_size
+computer_monitor/c_implementation/test_working_format
+computer_monitor/c_implementation/unilateral_teleop_adaptive

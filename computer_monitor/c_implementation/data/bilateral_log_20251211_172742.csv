@@ -1,0 +1,5 @@
+iteration,time,m1_pos,m1_vel,torque1,dist1,m2_pos,m2_vel,torque2,dist2,pos_err,vel_err
+2910,3965.329984,5.2104,-25143705.3046,-nan,0.0000,-nan,-nan,-nan,0.0000,-nan,-nan
+2940,3965.438384,0.0530,-25143744.3109,-nan,0.0000,-nan,-nan,-nan,0.0000,-nan,-nan
+2950,3965.478332,4.8570,-25143744.3079,-nan,0.0000,-nan,-nan,-nan,0.0000,-nan,-nan
+2980,3965.598352,2.8302,-25143744.3072,-nan,0.0000,-nan,-nan,-nan,0.0000,-nan,-nan

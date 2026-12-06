@@ -1,0 +1,2 @@
+Usage: ./bilateral_teleop_full_c <interface>
+Example: sudo ./bilateral_teleop_full_c wlp1s0

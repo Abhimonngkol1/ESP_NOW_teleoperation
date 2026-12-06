@@ -1,0 +1,2 @@
+iteration,time,m1_pos,m1_vel,torque1,dist1,m2_pos,m2_vel,torque2,dist2,pos_err,vel_err
+10,1558.119376,0.0000,0.0000,-0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000

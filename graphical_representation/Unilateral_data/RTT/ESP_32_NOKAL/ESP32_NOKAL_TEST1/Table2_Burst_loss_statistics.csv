@@ -1,0 +1,6 @@
+Frequency (Hz),Total Lost,Burst-2 (pairs),Burst-3 (triplets),Burst-4 (quads),Burst-5+ (5+),Loss Rate (%)
+100,57,2,0,0,0,1.90
+200,127,4,2,0,0,2.16
+300,188,5,0,0,0,2.16
+400,486,25,0,0,0,4.20
+500,769,48,3,0,0,5.35
